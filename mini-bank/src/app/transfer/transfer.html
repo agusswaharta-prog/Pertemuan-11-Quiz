@@ -1,0 +1,14 @@
+<h2>Mini Bank</h2>
+
+<p>Nama Nasabah: {{ namaNasabah }}</p>
+<p>Saldo: Rp {{ saldoAwal }}</p>
+
+<label>Rekening Tujuan</label><br>
+<input type="text" [(ngModel)]="rekeningTujuan"><br><br>
+
+<label>Nominal Transfer</label><br>
+<input type="number" [(ngModel)]="nominalTransfer"><br><br>
+
+<button (click)="prosesTransfer()" [disabled]="nominalTransfer > saldoAwal || nominalTransfer <= 0">Transfer</button>
+
+<p>Status: {{ statusTransaksi }}</p>
